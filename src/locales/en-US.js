@@ -72,7 +72,9 @@ export default {
     duration: 'About {hours} hours',
     hours: '{h}h',
     minutes: '{m}m',
-    seconds: '{s}s'
+    seconds: '{s}s',
+    deploy: 'Deploy on',
+    EdgeOne: 'Tencent EdgeOne Pages'
   },
   monitorType: {
     HTTP: 'HTTP',

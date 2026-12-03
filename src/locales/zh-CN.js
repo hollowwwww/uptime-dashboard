@@ -72,7 +72,9 @@ export default {
     duration: '约{hours}小时',
     hours: '{h}小时',
     minutes: '{m}分钟',
-    seconds: '{s}秒'
+    seconds: '{s}秒',
+    deploy: '部署于',
+    EdgeOne: '腾讯云 EdgeOne Pages'
   },
   monitorType: {
     HTTP: 'HTTP',

@@ -67,6 +67,14 @@
           >{{ t('footer.uptimeRobot') }}</a> {{ t('footer.apiInterface') }} | {{ t('footer.checkFrequency') }}
         </div>
         <div>
+          {{ t('footer.deploy') }} <a
+            href="https://console.cloud.tencent.com/edgeone/zones"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-link font-semibold"
+          >{{ t('footer.EdgeOne') }}</a>
+        </div>
+        <div>
           © {{ pkg['start-year'] }} - {{ new Date().getFullYear() }} <a
             :href="pkg.url"
             target="_blank"
