@@ -71,7 +71,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="font-semibold hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
-          >Uptime-Status</a> {{ t('footer.version') }} {{ pkg.version }}
+          >{{ pkg.name }}</a> {{ t('footer.version') }} {{ pkg.version }}
         </div>
         <div>
           {{ t('footer.poweredBy') }} <a
@@ -82,13 +82,13 @@
           >{{ t('footer.uptimeRobot') }}</a> {{ t('footer.apiInterface') }} | {{ t('footer.checkFrequency') }}
         </div>
         <div>
-          {{ t('footer.copyright') }} © {{ pkg['start-year'] }} - {{ new Date().getFullYear() }} <a
+          © {{ pkg['start-year'] }} - {{ new Date().getFullYear() }} <a
             :href="pkg.url"
             target="_blank"
             rel="noopener noreferrer"
             class="font-semibold hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
           >
-            {{ pkg.author }}
+           By {{ pkg.author }}
           </a>
         </div>
       </div>
