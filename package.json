@@ -1,16 +1,16 @@
 {
-  "name": "uptime-status",
+  "name": "uptime-dashboard",
   "version": "1.1.0",
   "private": true,
-  "author": "JLinmr",
-  "url": "https://www.bsgun.cn",
+  "author": "Chanson",
+  "url": "https://chanson.cc",
   "email": "ruoms@qq.com",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JLinmr/Uptime-Status"
+    "url": "https://github.com/hollowwwww/uptime-dashboard.git"
   },
-  "start-year": "2020",
-  "repositoryUrl": "https://github.com/JLinmr/Uptime-Status",
+  "start-year": "2026",
+  "repositoryUrl": "https://github.com/hollowwwww/uptime-dashboard.git",
   "type": "module",
   "scripts": {
     "dev": "vite",

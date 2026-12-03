@@ -141,7 +141,7 @@ VITE_UPTIMEROBOT_API_URL = "/api/status"
 # VITE_UPTIMEROBOT_API_URL = "https://api.uptimerobot.com/v3"
 
 # 站点名称
-VITE_APP_TITLE = "梦爱吃鱼"
+VITE_APP_TITLE = "Chanson"
 ```
 
 > 已移除 `VITE_UPTIMEROBOT_STATUS_SORT` 配置项，排序请在页面右上角选择，偏好会自动保存到浏览器。
