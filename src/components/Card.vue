@@ -1,13 +1,13 @@
 <template>
   <div v-if="loading && !error" class="flex items-center justify-center p-12">
-    <Icon icon="svg-spinners:180-ring-with-bg" class="w-12 h-12 text-gray-400 dark:text-gray-300 animate-spin" />
+    <Icon icon="svg-spinners:180-ring-with-bg" class="w-12 h-12 text-slate-500 dark:text-slate-200 animate-spin" />
   </div>
   <template v-else>
     <div v-if="error" :class="loading ? 'flex items-center justify-center p-12' : 'mb-6'">
       <div class="flex flex-col items-center gap-4 p-8 rounded-2xl
         bg-red-50/50 dark:bg-red-900/20 border-2 border-red-100 dark:border-red-800/50 backdrop-blur-sm animate-fade">
         <Icon icon="carbon:warning-filled" class="w-12 h-12 text-red-500/90 dark:text-red-400/90" />
-        <div class="text-red-600 dark:text-red-400 font-medium text-center">{{ error }}</div>
+        <div class="font-bold text-center text-red-700 dark:text-red-300">{{ error }}</div>
       </div>
     </div>
     <TransitionGroup v-if="!loading" tag="div"
@@ -15,7 +15,7 @@
       move-class="sort-move">
     <div v-for="monitor in sortedMonitors" :key="monitor.id"
       class="sort-item w-full md:w-[calc(50%-0.75rem)]">
-    <div class="card-base animated-border p-6 rounded-2xl backdrop-blur-sm animate-fade"
+    <div class="card-base animated-border p-6 rounded-2xl animate-fade"
          :class="cardBorderClass(monitor.status)"
          @mouseenter="$event.target.classList.add('hovered')"
     >
@@ -23,15 +23,12 @@
       <div class="flex items-start sm:items-center justify-between gap-3 sm:gap-4 mb-6">
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <h2 class="text-lg sm:text-xl font-bold truncate text-gray-800 dark:text-gray-100">
+            <h2 class="text-lg sm:text-xl font-extrabold truncate text-slate-900 dark:text-white">
               {{ monitor.friendlyName }}
             </h2>
             <Icon 
               icon="bi:link-45deg" 
-              class="w-5 h-5 p-1.5 rounded-full transition-colors duration-200
-                text-gray-400 hover:text-gray-600 hover:bg-gray-100
-                dark:text-gray-500 dark:hover:text-gray-400 dark:hover:bg-gray-700/50
-                box-content"
+              class="glass-link w-5 h-5 p-1.5 rounded-full box-content cursor-pointer"
               @click="openUrl(monitor.url)"
             />
           </div>
@@ -39,7 +36,7 @@
         <div class="shrink-0">
           <div v-if="typeof monitor.status !== 'undefined'"
                :class="[
-                 'inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-medium text-sm whitespace-nowrap',
+                 'inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-bold text-sm whitespace-nowrap',
                  statusBadgeClass(monitor.status)
                ]"
           >
@@ -72,20 +69,20 @@
                 getStatusClasses(monitor.status).hover.bg
               ]"
             />
-            <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">{{ t('card.avgResponseTime') }}</div>
-            <div class="text-xl font-bold text-gray-900 dark:text-gray-100">
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">{{ t('card.avgResponseTime') }}</div>
+            <div class="text-xl font-extrabold text-slate-900 dark:text-white">
               {{ formatters.responseTime(monitor) }}
             </div>
-            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-1">
               {{ monitor.responseTimeStats ? t('card.last24Hours') : t('card.clickToLoad') }}
             </div>
           </div>
           <div class="inner-card">
-            <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">{{ t('card.avgUptime') }}</div>
-            <div class="text-xl font-bold text-gray-900 dark:text-gray-100">
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">{{ t('card.avgUptime') }}</div>
+            <div class="text-xl font-extrabold text-slate-900 dark:text-white">
               {{ formatters.uptime(monitor.stats?.uptime) }}
             </div>
-            <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+            <div class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-1">
               {{ t('card.lastDays', { days: getValidDays(monitor) }) }}
             </div>
           </div>
@@ -94,7 +91,7 @@
         <!-- 状态时间线图表 -->
         <div class="inner-card">
           <!-- 监控类型和状态指示器 -->
-          <div class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 mb-4">
+          <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-4">
             <div class="flex items-center gap-1">
               <div class="relative flex">
                 <div :class="[
@@ -121,9 +118,9 @@
           <div class="h-12">
             <Scatter v-if="chartOf(monitor).data" :data="chartOf(monitor).data" :options="chartOf(monitor).options" />
           </div>
-          <div class="flex justify-between text-xs text-gray-400 mt-2">
+          <div class="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-200 mt-2">
             <span>{{ t('card.daysAgo') }}</span>
-            <span class="text-gray-500">
+            <span class="font-semibold text-slate-700 dark:text-slate-200">
               {{ getDowntimeStats(monitor) }}
             </span>
             <span>{{ t('card.today') }}</span>
@@ -135,16 +132,12 @@
           <button 
             @click="toggleDowntimeList(monitor.id)" 
             :data-monitor-id="monitor.id.toString()"
-            class="w-full px-4 py-3 flex items-center justify-between text-left
-              bg-gray-50 dark:bg-gray-800/50
-              rounded-lg transition-colors duration-200
-              hover:bg-gray-100 dark:hover:bg-gray-700/50
-              focus:outline-none"
+            class="glass-button w-full justify-between rounded-xl px-4 py-3 text-left"
           >
-            <span class="text-xs text-gray-500 dark:text-gray-400">{{ t('card.downtimeRecords') }}</span>
+            <span class="text-xs font-semibold text-slate-700 dark:text-slate-200">{{ t('card.downtimeRecords') }}</span>
             <Icon 
               icon="bi:chevron-up"
-              class="w-4 h-4 text-gray-400 transition-transform duration-200"
+              class="w-4 h-4 text-slate-500 dark:text-slate-300 transition-transform duration-200"
               :class="{ 'rotate-180': showDowntimeList === monitor.id }"
             />
           </button>
@@ -158,9 +151,7 @@
             leave-to-class="opacity-0 translate-y-[10px] scale-95"
           >
             <div v-if="showDowntimeList === monitor.id" 
-                 class="absolute bottom-full left-0 right-0 mb-2
-                   bg-white dark:bg-gray-800 border-[1.5px] border-gray-200 dark:border-gray-700 
-                   rounded-lg downtime-list"
+                 class="glass-dropdown downtime-list absolute bottom-full left-0 right-0 mb-2 rounded-xl"
             >
               <div class="p-4 max-h-[280px] overflow-y-auto">
                 <TransitionGroup 
@@ -177,20 +168,19 @@
                   <div v-if="getIncidents(monitor)?.length" 
                        v-for="log in getIncidents(monitor)" 
                        :key="log.id"
-                       class="p-3 bg-red-50/90 dark:bg-red-900/20 rounded-lg
-                         border border-red-200/80 dark:border-red-800/80"
+                       class="glass-incident rounded-lg p-3"
                   >
                     <div class="flex justify-between">
-                      <span class="text-red-600/90 dark:text-red-400/90 text-xs">{{ getIncidentReason(log) }}</span>
-                      <span class="text-red-600/80 dark:text-red-400/80 text-xs">{{ formatters.dateTime(log.startedAt) }}</span>
+                      <span class="font-semibold text-red-700 dark:text-red-300 text-xs">{{ getIncidentReason(log) }}</span>
+                      <span class="font-semibold text-red-700 dark:text-red-300 text-xs">{{ formatters.dateTime(log.startedAt) }}</span>
                     </div>
-                    <div class="mt-1 text-red-600/80 dark:text-red-400/80 text-xs">
+                    <div class="mt-1 font-semibold text-red-700 dark:text-red-300 text-xs">
                       {{ t('card.duration') }}: {{ formatters.duration(log.duration) }}
                     </div>
                   </div>
                   <div v-else
                        key="empty"
-                       class="text-center text-3xs text-gray-400"
+                       class="text-center text-3xs font-semibold text-slate-600 dark:text-slate-300"
                   >
                     {{ t('card.noRecentDowntime') }}
                   </div>
@@ -221,7 +211,7 @@
         leave-active-class="transition-opacity duration-300"
       >
         <div v-show="showResponseTimeModal"
-             class="absolute inset-0 bg-black/60" 
+             class="glass-modal-backdrop absolute inset-0" 
              @click="closeModal"
         ></div>
       </Transition>
@@ -238,30 +228,27 @@
         @after-leave="onAfterLeave"
       >
         <div v-show="showResponseTimeModal"
-             class="relative bg-white dark:bg-gray-800 rounded-2xl p-6 w-full max-w-3xl
-                    shadow-xl border border-gray-200 dark:border-gray-700
-                    max-h-[90vh] overflow-y-auto"
+             class="glass-modal relative w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6"
              @click.stop
         >
           <div class="flex justify-between items-center mb-6">
-            <h3 class="text-lg font-bold text-gray-900 dark:text-gray-100">
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
               {{ t('card.responseTimeTrend') }}
             </h3>
             <button @click="closeModal"
-                    class="p-1 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full 
-                           transition-colors duration-200">
+                    class="glass-button glass-icon-button">
               <Icon icon="carbon:close" 
-                    class="w-5 h-5 text-gray-500 dark:text-gray-400" />
+                    class="w-5 h-5 text-slate-700 dark:text-slate-200" />
             </button>
           </div>
           
           <div class="h-[300px]">
             <div v-if="rtLoading" class="h-full flex items-center justify-center">
-              <Icon icon="svg-spinners:180-ring-with-bg" class="w-10 h-10 text-gray-400" />
+              <Icon icon="svg-spinners:180-ring-with-bg" class="w-10 h-10 text-slate-500 dark:text-slate-200" />
             </div>
             <div v-else-if="rtCountdown > 0 || rtError" class="h-full flex flex-col items-center justify-center gap-3 px-4 text-center">
               <Icon icon="carbon:warning-filled" class="w-10 h-10 text-amber-500" />
-              <p class="text-sm text-gray-600 dark:text-gray-400">
+              <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">
                 {{ rtCountdown > 0 ? t('error.rateLimitWait', { seconds: rtCountdown }) : rtError }}
               </p>
             </div>
@@ -269,9 +256,9 @@
                  class="h-full flex flex-col items-center justify-center gap-4">
               <Icon 
                 icon="carbon:chart-line" 
-                class="w-12 h-12 text-gray-400 dark:text-gray-500"
+                class="w-12 h-12 text-slate-500 dark:text-slate-300"
               />
-              <div class="text-gray-500 dark:text-gray-400 text-sm">
+              <div class="font-semibold text-slate-700 dark:text-slate-200 text-sm">
                 {{ t('common.noData') }}
               </div>
             </div>

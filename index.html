@@ -2,7 +2,15 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <script>
+      try {
+        const storedTheme = localStorage.getItem('theme')
+        if (storedTheme ? storedTheme === 'dark' : true) document.documentElement.classList.add('dark')
+      } catch (e) {
+        document.documentElement.classList.add('dark')
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/cs-green-transparent.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>%VITE_APP_TITLE% - 站点监测</title>

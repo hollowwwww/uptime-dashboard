@@ -5,13 +5,13 @@
       @mouseenter="$event.target.classList.add('hovered')">
       <div class="flex items-start justify-between relative">
         <div>
-          <div class="text-xs sm:text-sm font-medium text-gray-500 dark:text-gray-400">{{ item.label }}</div>
-          <div class="mt-2 text-xl sm:text-2xl font-bold text-gray-900 dark:text-gray-100">
+          <div class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">{{ item.label }}</div>
+          <div class="mt-2 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
             <span>{{ displayValues[index] }}</span><span v-if="item.unit">{{ item.unit }}</span>
           </div>
-          <div class="mt-1.5 text-xs text-gray-500 dark:text-gray-400">{{ item.desc }}</div>
+          <div class="mt-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200">{{ item.desc }}</div>
         </div>
-        <div class="p-2.5 bg-gray-50 dark:bg-gray-800 rounded-lg">
+        <div class="glass-stat-icon">
           <Icon :icon="item.icon" class="w-6 h-6 transition-colors duration-200" :class="item.iconColor" />
         </div>
       </div>

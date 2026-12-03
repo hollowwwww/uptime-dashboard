@@ -12,34 +12,25 @@
       <button 
         v-show="showBackToTop"
         @click="scrollToTop"
-        class="fixed bottom-20 right-6 p-3 rounded-full shadow-lg 
-          bg-white dark:bg-gray-800 
-          text-gray-600 dark:text-gray-300
-          hover:bg-gray-50 dark:hover:bg-gray-700
-          border border-gray-200 dark:border-gray-700
-          transition-all duration-200 z-50
-          group"
+        class="glass-button glass-icon-button fixed bottom-20 right-6 z-50 group"
       >
         <Icon 
           icon="carbon:arrow-up" 
           class="w-6 h-6 transition-transform duration-200 
             group-hover:-translate-y-0.5
-            text-gray-600 dark:text-gray-300
-            group-hover:text-emerald-500 dark:group-hover:text-emerald-400" 
+            text-sky-600 dark:text-sky-300
+            group-hover:text-violet-500 dark:group-hover:text-violet-300" 
         />
       </button>
     </Transition>
 
-    <div class="flex flex-col items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+    <div class="flex flex-col items-center gap-4 text-sm font-semibold text-slate-700 dark:text-slate-200">
       <div class="flex items-center gap-6">
         <a 
           :href="pkg.repository.url"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center p-1.5 rounded-full transition-colors duration-200
-            text-gray-400 hover:text-gray-600 hover:bg-gray-200
-            dark:text-gray-500 dark:hover:text-gray-400 dark:hover:bg-gray-700
-            box-content"
+          class="glass-link inline-flex items-center justify-center p-1.5 rounded-full box-content"
         >
           <Icon icon="ri:github-line" class="w-5 h-5" />
         </a>
@@ -47,19 +38,13 @@
           :href="pkg.url"
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center p-1.5 rounded-full transition-colors duration-200
-            text-gray-400 hover:text-gray-600 hover:bg-gray-200
-            dark:text-gray-500 dark:hover:text-gray-400 dark:hover:bg-gray-700
-            box-content"
+          class="glass-link inline-flex items-center justify-center p-1.5 rounded-full box-content"
         >
           <Icon icon="carbon:home" class="w-5 h-5" />
         </a>
         <a 
           :href="`mailto:${pkg.email}`"
-          class="inline-flex items-center justify-center p-1.5 rounded-full transition-colors duration-200
-            text-gray-400 hover:text-gray-600 hover:bg-gray-200
-            dark:text-gray-500 dark:hover:text-gray-400 dark:hover:bg-gray-700
-            box-content"
+          class="glass-link inline-flex items-center justify-center p-1.5 rounded-full box-content"
         >
           <Icon icon="carbon:email" class="w-5 h-5" />
         </a>
@@ -70,7 +55,7 @@
             :href="pkg.repositoryUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-semibold hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
+            class="glass-link font-semibold"
           >{{ pkg.name }}</a> {{ t('footer.version') }} {{ pkg.version }}
         </div>
         <div>
@@ -78,7 +63,7 @@
             href="https://uptimerobot.com"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-semibold hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
+            class="glass-link font-semibold"
           >{{ t('footer.uptimeRobot') }}</a> {{ t('footer.apiInterface') }} | {{ t('footer.checkFrequency') }}
         </div>
         <div>
@@ -86,7 +71,7 @@
             :href="pkg.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="font-semibold hover:text-emerald-500 dark:hover:text-emerald-400 transition-colors"
+            class="glass-link font-semibold"
           >
            By {{ pkg.author }}
           </a>

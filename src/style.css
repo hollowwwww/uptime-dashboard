@@ -2,6 +2,86 @@
 @tailwind components;
 @tailwind utilities;
 
+@property --mirror-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  color-scheme: dark;
+  --mirror-page: #0b1120;
+  --mirror-overlay: radial-gradient(circle at 50% 30%, rgba(11, 17, 32, 0.08) 0%, rgba(11, 17, 32, 0.62) 100%);
+  --mirror-glass: rgba(17, 24, 39, 0.42);
+  --mirror-glass-strong: rgba(9, 14, 28, 0.72);
+  --mirror-glass-soft: rgba(255, 255, 255, 0.06);
+  --mirror-border: rgba(255, 255, 255, 0.22);
+  --mirror-border-strong: rgba(255, 255, 255, 0.45);
+  --mirror-highlight: rgba(255, 255, 255, 0.3);
+  --mirror-text: #ffffff;
+  --mirror-muted: rgba(255, 255, 255, 0.92);
+  --mirror-shadow: rgba(0, 0, 0, 0.45);
+  --accent-1: #7dd3fc;
+  --accent-2: #c4b5fd;
+  --accent-3: #f9a8d4;
+  --radius: 28px;
+}
+
+:root:not(.dark) {
+  color-scheme: light;
+  --mirror-page: #dfe7f3;
+  --mirror-overlay: radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.24) 0%, rgba(203, 213, 225, 0.72) 100%);
+  --mirror-glass: rgba(255, 255, 255, 0.58);
+  --mirror-glass-strong: rgba(255, 255, 255, 0.78);
+  --mirror-glass-soft: rgba(255, 255, 255, 0.42);
+  --mirror-border: rgba(255, 255, 255, 0.72);
+  --mirror-border-strong: rgba(255, 255, 255, 0.95);
+  --mirror-highlight: rgba(255, 255, 255, 0.86);
+  --mirror-text: #020617;
+  --mirror-muted: rgba(2, 6, 23, 0.88);
+  --mirror-shadow: rgba(30, 41, 59, 0.24);
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mirror-page);
+  color: var(--mirror-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 隐藏滚动条 */
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes mirror-spin {
+  to {
+    --mirror-angle: 360deg;
+  }
+}
+
+@keyframes mirror-shimmer {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
 @keyframes border-spin {
   0% {
     clip-path: inset(0 100% 100% 0);
@@ -32,59 +112,433 @@
   }
 }
 
-/* 隐藏滚动条 */
-::-webkit-scrollbar {
-  display: none;
-}
-
-* {
-  font-family: HarmonyOS_Regular,MiSans,HarmonyOS Sans SC,sans-serif; /* 字体 */
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
-}
-
-/* 添加通用卡片样式 */
 @layer components {
-  /* 基础卡片样式 */
+  /* 全屏背景层 */
+  .mirror-page {
+    position: relative;
+    isolation: isolate;
+    background: var(--mirror-page);
+    transition: background-color 0.3s;
+  }
+
+  .mirror-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-color: var(--mirror-page);
+    background-image: url('https://www.bing.com/th?id=OHR.RFHilo_ROW7802013714_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp');
+    background-size: cover;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+
+  .mirror-background::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--mirror-overlay);
+  }
+
+  .mirror-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 玻璃主面板 */
+  .glass-panel {
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    padding: 2.5rem;
+    border: 1px solid transparent;
+    border-radius: calc(var(--radius) + 4px);
+    color: var(--mirror-text);
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(255, 255, 255, 0.02) 62%, rgba(255, 255, 255, 0.1) 100%),
+      var(--mirror-glass);
+    -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.06);
+    backdrop-filter: blur(20px) saturate(180%) brightness(1.06);
+    box-shadow:
+      inset 0 1px 0 var(--mirror-highlight),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+      inset 1px 0 0 rgba(255, 255, 255, 0.1),
+      inset -1px 0 0 rgba(255, 255, 255, 0.1),
+      0 30px 80px var(--mirror-shadow);
+    will-change: transform;
+  }
+
+  .glass-panel > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .glass-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--mirror-angle), var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: mirror-spin 5s linear infinite;
+  }
+
+  .glass-panel::after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+    z-index: -1;
+    border-radius: calc(var(--radius) + 12px);
+    background: conic-gradient(from var(--mirror-angle), rgba(125, 211, 252, 0.35), rgba(196, 181, 253, 0.35), rgba(249, 168, 212, 0.35), rgba(125, 211, 252, 0.35));
+    filter: blur(30px);
+    pointer-events: none;
+    animation: mirror-spin 6s linear infinite reverse;
+  }
+
+  .mirror-shine {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(600px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.18), transparent 42%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .glass-tilt:hover .mirror-shine {
+    opacity: 1;
+  }
+
+  .glass-tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out;
+    will-change: transform;
+  }
+
+  .glass-tilt.is-tilting {
+    transition: transform 0.08s ease-out;
+  }
+
+  .mirror-title {
+    background-image: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: mirror-shimmer 7s linear infinite;
+  }
+
+  /* 通用卡片 */
   .card-base {
-    @apply p-4 rounded-xl bg-white dark:bg-gray-800/50 
-      border border-gray-200/60 dark:border-gray-700/60;
+    position: relative;
+    padding: 1rem;
+    border: 1px solid var(--mirror-border);
+    border-radius: 0.75rem;
+    color: var(--mirror-text);
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03)),
+      var(--mirror-glass);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+    backdrop-filter: blur(12px) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+      0 12px 30px rgba(0, 0, 0, 0.18);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+  }
+
+  .card-base:hover {
+    transform: translateY(-2px);
+    border-color: var(--mirror-border-strong);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+      0 18px 40px rgba(0, 0, 0, 0.28);
+  }
+
+  .inner-card {
+    padding: 1rem;
+    border: 1px solid var(--mirror-border);
+    border-radius: 0.5rem;
+    color: var(--mirror-text);
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02)),
+      var(--mirror-glass-soft);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transition: border-color 0.3s, background-color 0.3s, box-shadow 0.3s;
   }
-  
-  /* 统一的边框动画样式 */
+
+  .inner-card:hover {
+    border-color: var(--mirror-border-strong);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 24px rgba(0, 0, 0, 0.16);
+  }
+
+  .glass-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem;
+    border: 1px solid var(--mirror-border);
+    border-radius: 0.5rem;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.04));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  /* 玻璃按钮 */
+  .glass-button {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    border: 1px solid var(--mirror-border);
+    border-radius: 9999px;
+    color: var(--mirror-text);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow:
+      inset 0 1px 0 var(--mirror-highlight),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+      0 6px 20px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.3s,
+      border-color 0.3s,
+      box-shadow 0.3s,
+      color 0.3s;
+  }
+
+  .glass-button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, 0.32) 46%, transparent 72%);
+    transform: translateX(-130%);
+    transition: transform 0.65s ease;
+    pointer-events: none;
+  }
+
+  .glass-button:hover::before {
+    transform: translateX(130%);
+  }
+
+  .glass-button > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .glass-button:hover {
+    transform: translateY(-3px);
+    border-color: var(--mirror-border-strong);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+      0 14px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-button:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  .glass-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .glass-button-primary {
+    border-color: rgba(255, 255, 255, 0.5);
+    color: #0b1120;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 6px 18px rgba(125, 211, 252, 0.25);
+    font-weight: 600;
+  }
+
+  .glass-button-primary:hover {
+    color: #0b1120;
+    background: linear-gradient(135deg, #a5e7ff, #d8c8ff);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.75),
+      0 10px 24px rgba(125, 211, 252, 0.38);
+  }
+
+  .glass-icon-button {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+    padding: 0;
+  }
+
+  .glass-button-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--mirror-border);
+    border-radius: 9999px;
+    background: var(--mirror-glass);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 6px 20px rgba(0, 0, 0, 0.18);
+  }
+
+  .glass-button-group .glass-button {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-button-group .glass-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
+  }
+
+  .glass-dropdown {
+    border: 1px solid var(--mirror-border);
+    border-radius: 1rem;
+    color: var(--mirror-text);
+    background: var(--mirror-glass-strong);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  }
+
+  .glass-menu-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: var(--mirror-muted);
+    transition: color 0.25s, background-color 0.25s, transform 0.25s;
+  }
+
+  .glass-menu-item:hover {
+    color: var(--mirror-text);
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateX(2px);
+  }
+
+  .glass-menu-item.is-active {
+    color: var(--accent-1);
+    font-weight: 600;
+  }
+
+  .glass-link {
+    color: var(--mirror-muted);
+    transition: color 0.25s, text-shadow 0.25s, transform 0.25s;
+  }
+
+  .glass-link:hover {
+    color: var(--mirror-text);
+    text-shadow: 0 0 12px rgba(125, 211, 252, 0.6);
+  }
+
+  .glass-modal-backdrop {
+    background: rgba(5, 9, 18, 0.68);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .glass-modal {
+    border: 1px solid var(--mirror-border);
+    border-radius: 1.5rem;
+    color: var(--mirror-text);
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04)),
+      var(--mirror-glass-strong);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25),
+      0 30px 80px rgba(0, 0, 0, 0.55);
+  }
+
+  .glass-incident {
+    border: 1px solid rgba(248, 113, 113, 0.35);
+    background: rgba(127, 29, 29, 0.28);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  /* 保留状态边框动画 */
   .animated-border {
-    @apply relative;
+    position: relative;
   }
 
   .animated-border::after {
-    @apply absolute inset-0 rounded-xl border-2 opacity-0 pointer-events-none;
     content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid transparent;
+    border-radius: 0.75rem;
+    opacity: 0;
+    pointer-events: none;
   }
 
-  /* 只在悬浮时显示进入动画 */
   .animated-border:hover::after {
     animation: border-spin 0.5s ease-out forwards;
   }
-  
-  /* 只在悬浮后的元素显示退出动画 */
+
   .animated-border.hovered:not(:hover)::after {
     animation: border-unspin 0.5s ease-out forwards;
   }
-  
-  .inner-card {
-    @apply bg-gray-50 dark:bg-gray-800/50 rounded-lg p-4
-      border border-gray-100/60 dark:border-gray-700/60;
-  }
 
   .sort-item {
-    @apply min-w-0;
+    min-width: 0;
   }
 
   .sort-move {
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    z-index: 1;
     position: relative;
+    z-index: 1;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@media (max-width: 640px) {
+  .glass-panel {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-panel::before,
+  .glass-panel::after,
+  .mirror-title,
+  .glass-button::before {
+    animation: none;
+  }
+
+  .glass-tilt,
+  .card-base,
+  .glass-button,
+  .glass-menu-item {
+    transition-duration: 0.01s;
   }
 }
 

@@ -1,10 +1,12 @@
 <template>
-  <div class="min-h-screen flex flex-col bg-gradient-to-br from-gray-50 via-gray-50 to-gray-100
-    dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 transition-colors duration-300">
-    <div class="flex-1 p-3 sm:p-8">
-      <main class="max-w-7xl mx-auto space-y-8">
+  <div class="mirror-page min-h-screen flex flex-col">
+    <div class="mirror-background" aria-hidden="true"></div>
+    <div class="mirror-content flex-1 p-3 sm:p-8">
+      <main class="glass-panel glass-tilt max-w-7xl mx-auto">
+        <div class="mirror-shine" aria-hidden="true"></div>
         <Header :title="title" :is-refreshing="isRefreshing" :is-dark="isDark" v-model:sort="sort"
           @refresh="load" @toggle-theme="toggleTheme" @toggle-language="toggleLanguage" />
+        <div class="h-8" aria-hidden="true"></div>
         <Stats :monitors="monitors" />
         <Card :monitors="monitors" :sort="sort" :error="error" :refreshing="isRefreshing" @update-monitor="onPatch" />
       </main>
@@ -49,8 +51,8 @@ const toggleLanguage = () => {
 }
 
 const initTheme = () => {
-  isDark.value = localStorage.getItem('theme') === 'dark' ||
-    (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme: dark)').matches)
+  const stored = localStorage.getItem('theme')
+  isDark.value = stored ? stored === 'dark' : true
   document.documentElement.classList.toggle('dark', isDark.value)
 }
 
@@ -100,6 +102,53 @@ const onPatch = (m) => {
   if (i >= 0) { monitors.value[i] = m; writeCache(monitors.value) }
 }
 
-onMounted(() => { initTheme(); load() })
-onUnmounted(() => { loadId++ })
+let tiltedEl = null
+
+const resetTilt = (el) => {
+  if (!el) return
+  el.classList.remove('is-tilting')
+  el.style.transform = ''
+  el.style.removeProperty('--mx')
+  el.style.removeProperty('--my')
+}
+
+const onMirrorPointerMove = (e) => {
+  if (e.pointerType && e.pointerType !== 'mouse') return
+  const el = e.target instanceof Element ? e.target.closest('.glass-tilt') : null
+  if (!el) {
+    if (tiltedEl) resetTilt(tiltedEl)
+    tiltedEl = null
+    return
+  }
+  if (tiltedEl && tiltedEl !== el) resetTilt(tiltedEl)
+  tiltedEl = el
+  const rect = el.getBoundingClientRect()
+  const px = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1)
+  const py = Math.min(Math.max((e.clientY - rect.top) / rect.height, 0), 1)
+  el.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`)
+  el.style.setProperty('--my', `${(py * 100).toFixed(1)}%`)
+  el.style.transform = `perspective(1200px) rotateX(${((0.5 - py) * 4).toFixed(2)}deg) rotateY(${((px - 0.5) * 4).toFixed(2)}deg)`
+  el.classList.add('is-tilting')
+}
+
+const onMirrorPointerOut = (e) => {
+  if (!tiltedEl) return
+  if (!e.relatedTarget || !tiltedEl.contains(e.relatedTarget)) {
+    resetTilt(tiltedEl)
+    tiltedEl = null
+  }
+}
+
+onMounted(() => {
+  initTheme()
+  load()
+  document.addEventListener('pointermove', onMirrorPointerMove)
+  document.addEventListener('pointerout', onMirrorPointerOut)
+})
+onUnmounted(() => {
+  loadId++
+  document.removeEventListener('pointermove', onMirrorPointerMove)
+  document.removeEventListener('pointerout', onMirrorPointerOut)
+  resetTilt(tiltedEl)
+})
 </script>

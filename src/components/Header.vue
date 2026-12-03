@@ -1,60 +1,43 @@
 <template>
-  <div class="flex justify-between items-center">
-    <div class="flex items-center gap-3">
-      <img src="/logo.svg" alt="Logo" class="w-8 h-8 sm:w-10 sm:h-10" />
-      <h1 class="text-lg sm:text-2xl font-bold text-gray-800 dark:text-gray-100">{{ title }}</h1>
+  <div class="flex justify-between items-center gap-3 relative z-20">
+    <div class="flex items-center gap-3 min-w-0">
+      <img src="/logo.svg" alt="Logo" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full ring-2 ring-white/40 shadow-lg" />
+      <h1 class="mirror-title text-lg sm:text-2xl font-extrabold tracking-wide truncate">{{ title }}</h1>
     </div>
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2 sm:gap-3">
       <button @click="refreshData" :disabled="isRefreshing"
-        class="flex items-center gap-2 px-3 h-9 rounded-full transition-all duration-200
-          bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400
-          shadow-sm shadow-emerald-500/10 dark:shadow-emerald-900/20
-          hover:bg-emerald-100 dark:hover:bg-emerald-900/40
-          disabled:opacity-75 disabled:cursor-not-allowed disabled:shadow-none">
+        class="glass-button glass-button-primary h-9 px-3 sm:px-4">
         <Icon icon="ph:arrows-counter-clockwise-bold" class="w-4 h-4 transition-all"
           :class="isRefreshing ? 'animate-spin' : ''" />
-        <span class="hidden sm:block text-sm font-medium">{{ t('common.refreshIn') }} {{ formatTime(countdown) }}</span>
+        <span class="hidden sm:block text-sm">{{ t('common.refreshIn') }} {{ formatTime(countdown) }}</span>
       </button>
-      <div ref="sortRef" class="relative flex items-center rounded-full bg-white dark:bg-gray-800 shadow-sm">
+      <div ref="sortRef" class="glass-button-group">
         <button @click="toggleOrder" :title="t(sort.order === 'asc' ? 'sort.desc' : 'sort.asc')"
-          class="flex items-center justify-center w-9 h-9 text-gray-600 dark:text-gray-300
-            hover:bg-gray-50 dark:hover:bg-gray-700 border-r border-gray-100 dark:border-gray-700 rounded-l-full">
+          class="glass-button h-9 w-9 border-r border-white/15">
           <Icon :icon="sort.order === 'asc' ? 'ph:sort-ascending-bold' : 'ph:sort-descending-bold'" class="w-4 h-4" />
         </button>
-        <button @click.stop="sortOpen = !sortOpen"
-          class="flex items-center gap-1.5 px-3 h-9 text-gray-600 dark:text-gray-300
-            hover:bg-gray-50 dark:hover:bg-gray-700 rounded-r-full">
+        <button @click.stop="sortOpen = !sortOpen" class="glass-button h-9 px-3">
           <span class="hidden sm:inline-block sm:w-10 sm:text-center text-sm">{{ sortLabel }}</span>
           <Icon icon="ph:caret-down-bold" class="w-3 h-3 shrink-0 transition-transform" :class="sortOpen ? 'rotate-180' : ''" />
         </button>
-        <div v-if="sortOpen" class="absolute inset-x-0 top-full z-50 mt-2 py-1 rounded-xl
-          bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-lg">
+        <div v-if="sortOpen" class="glass-dropdown absolute inset-x-0 top-full z-50 mt-2 py-1">
           <button v-for="o in SORT_KEYS" :key="o" @click="pickKey(o)"
-            class="flex w-full items-center gap-2 px-3 py-2 text-sm text-left whitespace-nowrap hover:bg-gray-50 dark:hover:bg-gray-700/80"
-            :class="sort.key === o
-              ? 'text-emerald-600 dark:text-emerald-400 font-medium'
-              : 'text-gray-600 dark:text-gray-300'">
+            class="glass-menu-item" :class="sort.key === o ? 'is-active' : ''">
             <Icon :icon="KEY_ICON[o]" class="hidden sm:block w-4 h-4 shrink-0" />
             {{ t(`sort.${o}`) }}
           </button>
         </div>
       </div>
-      <button @click="$emit('toggle-theme')"
-        class="flex items-center justify-center w-9 h-9 rounded-full transition-all duration-200
-          bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300
-          shadow-sm shadow-gray-200/50 dark:shadow-gray-900/30 hover:bg-gray-50 dark:hover:bg-gray-700 group overflow-hidden">
+      <button @click="$emit('toggle-theme')" class="glass-button glass-icon-button group">
         <div class="relative h-5 w-5">
-          <Icon icon="bi:sun" class="w-5 h-5 absolute transition-all duration-500 transform"
+          <Icon icon="bi:sun" class="w-5 h-5 absolute transition-all duration-500 transform text-amber-300"
             :class="isDark ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'" />
-          <Icon icon="bi:moon" class="w-5 h-5 absolute transition-all duration-500 transform"
+          <Icon icon="bi:moon" class="w-5 h-5 absolute transition-all duration-500 transform text-indigo-300"
             :class="isDark ? '-translate-y-full opacity-0' : 'translate-y-0 opacity-100'" />
         </div>
       </button>
-      <button @click="$emit('toggle-language')"
-        class="flex items-center justify-center w-9 h-9 rounded-full transition-all duration-200
-          bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300
-          shadow-sm shadow-gray-200/50 dark:shadow-gray-900/30 hover:bg-gray-50 dark:hover:bg-gray-700">
-        <span class="text-xs font-bold">{{ locale === 'zh-CN' ? 'EN' : '中' }}</span>
+      <button @click="$emit('toggle-language')" class="glass-button glass-icon-button">
+        <span class="text-xs font-bold text-sky-600 dark:text-sky-300">{{ locale === 'zh-CN' ? 'EN' : '中' }}</span>
       </button>
     </div>
   </div>
