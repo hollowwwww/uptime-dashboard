@@ -139,8 +139,52 @@ const onMirrorPointerOut = (e) => {
   }
 }
 
+const BING_HOST = 'https://www.bing.com'
+const BACKGROUND_INDEX_KEY = 'bing-image-index'
+const BING_IMAGES = [
+  '/th?id=OHR.RFHilo_ROW7802013714_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp',
+  '/th?id=OHR.SunsetPoint_ROW8066208115_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp',
+  '/th?id=OHR.CairngormsSquirrel_ROW7336059810_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp',
+  '/th?id=OHR.FibonacciFern_ROW6425813382_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp',
+  '/th?id=OHR.GreenIceberg_ROW6926688504_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp',
+  '/th?id=OHR.RedNice_ROW6800043418_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp',
+  '/th?id=OHR.Megaptera_ROW6602236016_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp',
+  '/th?id=OHR.MelbourneRedwoods_ROW6372871248_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp'
+]
+
+const applyRotatingBackground = () => {
+  const panel = document.querySelector('.mirror-background')
+  if (!panel) return
+
+  let previous = NaN
+  try {
+    previous = Number.parseInt(sessionStorage.getItem(BACKGROUND_INDEX_KEY), 10)
+  } catch (e) {}
+
+  const index = Number.isNaN(previous) || previous < 0 || previous >= BING_IMAGES.length
+    ? Math.floor(Math.random() * BING_IMAGES.length)
+    : (previous + 1) % BING_IMAGES.length
+
+  const url = `${BING_HOST}${BING_IMAGES[index]}`
+  let settled = false
+  const probe = new Image()
+  probe.onload = () => {
+    if (settled) return
+    settled = true
+    panel.style.backgroundImage = `url("${url}")`
+  }
+  probe.onerror = () => { settled = true }
+  window.setTimeout(() => { settled = true }, 6000)
+  probe.src = url
+
+  try {
+    sessionStorage.setItem(BACKGROUND_INDEX_KEY, String(index))
+  } catch (e) {}
+}
+
 onMounted(() => {
   initTheme()
+  applyRotatingBackground()
   load()
   document.addEventListener('pointermove', onMirrorPointerMove)
   document.addEventListener('pointerout', onMirrorPointerOut)
